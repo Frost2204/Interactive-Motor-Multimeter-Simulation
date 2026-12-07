@@ -1,0 +1,33 @@
+using Common;
+using UnityEngine;
+
+namespace DefaultNamespace.Controller
+{
+    public class TestProbeController : EntityController
+    {
+        #region Inspector Variables
+        #endregion Inspector Variables
+
+        #region Public Variables
+        #endregion Public Variables
+
+        #region Private Variables
+        #endregion Private Variables
+
+        #region Monobehaviour Methods
+        #endregion Monobehaviour Methods
+
+        #region Private Methods
+        #endregion Private Methods
+
+        #region Public Methods
+        public override void OnGameStart()
+        {
+            view.SetController(this);
+            view.OnGameStart();
+        }
+
+        public override void OnGameOver() { }
+        #endregion Public Methods
+    }
+}
