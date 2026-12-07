@@ -15,6 +15,10 @@ namespace DefaultNamespace.Controller
         #endregion Private Variables
 
         #region Monobehaviour Methods
+        private void Start() 
+        {
+            OnGameStart();
+        }
         #endregion Monobehaviour Methods
 
         #region Private Methods
@@ -23,7 +27,8 @@ namespace DefaultNamespace.Controller
         #region Public Methods
         public override void OnGameStart()
         {
-            
+            view.SetController(this);
+            view.OnGameStart();
         }
 
         public override void OnGameOver()
