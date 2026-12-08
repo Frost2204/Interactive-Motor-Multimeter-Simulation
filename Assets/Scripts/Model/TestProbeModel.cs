@@ -3,9 +3,15 @@ using UnityEngine;
 
 namespace DefaultNamespace.Model
 {
-    public class TestProbeModel
+    public enum WireType
     {
-    
+        Red,
+        Black,
+        Green
+    }
+    public enum ProbeType
+    {
+        Red,
+        Black,
     }
 }
-

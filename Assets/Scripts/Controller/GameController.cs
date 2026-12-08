@@ -1,3 +1,4 @@
+using System;
 using Common;
 using UnityEngine;
 
@@ -6,6 +7,8 @@ namespace DefaultNamespace.Controller
     public class GameController : EntityController
     {
         #region Inspector Variables
+        [SerializeField]
+        private TestProbeController testProbeController;
         #endregion Inspector Variables
 
         #region Public Variables
@@ -15,7 +18,7 @@ namespace DefaultNamespace.Controller
         #endregion Private Variables
 
         #region Monobehaviour Methods
-        private void Start() 
+        private void Start()
         {
             OnGameStart();
         }
@@ -29,12 +32,12 @@ namespace DefaultNamespace.Controller
         {
             view.SetController(this);
             view.OnGameStart();
+
+            testProbeController.SetHubController(this);
+            testProbeController.OnGameStart();
         }
 
-        public override void OnGameOver()
-        {
-            
-        }
+        public override void OnGameOver() { }
         #endregion Public Methods
     }
 }
