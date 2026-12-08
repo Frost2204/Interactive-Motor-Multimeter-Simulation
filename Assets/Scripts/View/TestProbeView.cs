@@ -17,6 +17,12 @@ namespace DefaultNamespace.View
         [SerializeField] private float raycastDistance = 100f;
         [SerializeField] private float planeGap = 0.1f;
 
+        [Header("Movement Limits")]
+        [SerializeField] private float minX = -5f;
+        [SerializeField] private float maxX = 5f;
+        [SerializeField] private float minY = -1.9f;
+        [SerializeField] private float maxY = 3f;
+
         #endregion Inspector Variables
 
         #region Private Variables
@@ -27,7 +33,6 @@ namespace DefaultNamespace.View
         private Plane dragPlane;
         private Vector3 dragOffset;
         private bool isDragging;
-        private float startHeight;
 
         private readonly List<RaycastResult> uiRaycastResults = new();
 
@@ -137,7 +142,6 @@ namespace DefaultNamespace.View
             dragPlane = new Plane(normal, movementPlane.position + normal * planeGap);
 
             dragOffset = Vector3.ProjectOnPlane(selectedProbe.transform.position - hit.point, normal);
-            startHeight = selectedProbe.transform.position.y;
 
             selectedBody = selectedProbe.GetComponent<Rigidbody>();
 
@@ -168,7 +172,8 @@ namespace DefaultNamespace.View
 
             Vector3 targetPosition = ray.GetPoint(distance) + dragOffset;
 
-            targetPosition.y = Mathf.Max(targetPosition.y, startHeight);
+            targetPosition.x = Mathf.Clamp(targetPosition.x, minX, maxX);
+            targetPosition.y = Mathf.Clamp(targetPosition.y, minY, maxY);
 
             selectedProbe.transform.position = Vector3.Lerp(
                 selectedProbe.transform.position,
