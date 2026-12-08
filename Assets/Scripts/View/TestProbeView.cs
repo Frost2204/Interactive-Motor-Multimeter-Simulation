@@ -53,7 +53,7 @@ namespace DefaultNamespace.View
 
             Ray ray = mainCamera.ScreenPointToRay(screenPosition);
 
-            if (!Physics.Raycast(ray, out RaycastHit hit, raycastDistance, probeLayer))
+            if (!Physics.Raycast(ray, out RaycastHit hit, raycastDistance, probeLayer, QueryTriggerInteraction.Collide))
             {
                 return;
             }
@@ -78,6 +78,8 @@ namespace DefaultNamespace.View
 
             dragOffset = Vector3.ProjectOnPlane(selectedProbe.transform.position - hit.point, normal);
 
+            selectedProbe.OnPickUp();
+
             selectedBody = selectedProbe.GetComponent<Rigidbody>();
 
             if (selectedBody != null)
@@ -87,7 +89,6 @@ namespace DefaultNamespace.View
             }
 
             isDragging = true;
-            selectedProbe.OnPickUp();
         }
 
         private void MoveSelectedProbe(Vector2 screenPosition)
@@ -150,14 +151,14 @@ namespace DefaultNamespace.View
 
         private void ReleaseProbe()
         {
-            if (selectedProbe != null)
-            {
-                selectedProbe.OnPickDrop();
-            }
-
             if (selectedBody != null)
             {
                 selectedBody.isKinematic = wasKinematic;
+            }
+
+            if (selectedProbe != null)
+            {
+                selectedProbe.OnPickDrop();
             }
 
             selectedBody = null;
