@@ -7,8 +7,9 @@ namespace DefaultNamespace.Controller
     public class GameController : EntityController
     {
         #region Inspector Variables
-        [SerializeField]
-        private TestProbeController testProbeController;
+        [SerializeField] private TestProbeController testProbeController;
+        [SerializeField] private NotepadAndReadingController notepadAndReadingController;
+
         #endregion Inspector Variables
 
         #region Public Variables
@@ -35,6 +36,9 @@ namespace DefaultNamespace.Controller
 
             testProbeController.SetHubController(this);
             testProbeController.OnGameStart();
+
+            notepadAndReadingController.SetHubController(this);
+            notepadAndReadingController.OnGameStart();
         }
 
         public override void OnGameOver() { }
