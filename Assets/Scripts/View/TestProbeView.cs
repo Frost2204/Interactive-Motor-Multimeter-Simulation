@@ -40,74 +40,9 @@ namespace DefaultNamespace.View
 
         #region Monobehaviour Methods
 
-        private void Update()
-        {
-            var screen = Touchscreen.current;
-
-            if (screen != null && (screen.primaryTouch.press.isPressed ||
-                                   screen.primaryTouch.press.wasReleasedThisFrame))
-            {
-                HandleTouchInput();
-                return;
-            }
-
-            if (Mouse.current != null)
-            {
-                HandleMouseInput();
-            }
-        }
-
         #endregion Monobehaviour Methods
 
         #region Private Methods
-
-        private void HandleTouchInput()
-        {
-            var touch = Touchscreen.current.primaryTouch;
-            Vector2 position = touch.position.ReadValue();
-
-            if (touch.press.wasPressedThisFrame && !isDragging && !IsTouchOverUI(position))
-            {
-                TrySelectProbe(position);
-            }
-
-            if (!isDragging)
-            {
-                return;
-            }
-
-            MoveSelectedProbe(position);
-
-            if (touch.press.wasReleasedThisFrame)
-            {
-                ReleaseProbe();
-            }
-        }
-
-        private void HandleMouseInput()
-        {
-            var mouse = Mouse.current;
-            Vector2 position = mouse.position.ReadValue();
-
-            if (mouse.leftButton.wasPressedThisFrame && !isDragging && !IsMouseOverUI())
-            {
-                TrySelectProbe(position);
-            }
-
-            if (!isDragging)
-            {
-                return;
-            }
-
-            if (mouse.leftButton.isPressed)
-            {
-                MoveSelectedProbe(position);
-            }
-            else
-            {
-                ReleaseProbe();
-            }
-        }
 
         private void TrySelectProbe(Vector2 screenPosition)
         {
@@ -233,6 +168,53 @@ namespace DefaultNamespace.View
         #endregion Private Methods
 
         #region Public Methods
+        public void HandleTouchInput()
+        {
+            var touch = Touchscreen.current.primaryTouch;
+            Vector2 position = touch.position.ReadValue();
+
+            if (touch.press.wasPressedThisFrame && !isDragging && !IsTouchOverUI(position))
+            {
+                TrySelectProbe(position);
+            }
+
+            if (!isDragging)
+            {
+                return;
+            }
+
+            MoveSelectedProbe(position);
+
+            if (touch.press.wasReleasedThisFrame)
+            {
+                ReleaseProbe();
+            }
+        }
+
+        public void HandleMouseInput()
+        {
+            var mouse = Mouse.current;
+            Vector2 position = mouse.position.ReadValue();
+
+            if (mouse.leftButton.wasPressedThisFrame && !isDragging && !IsMouseOverUI())
+            {
+                TrySelectProbe(position);
+            }
+
+            if (!isDragging)
+            {
+                return;
+            }
+
+            if (mouse.leftButton.isPressed)
+            {
+                MoveSelectedProbe(position);
+            }
+            else
+            {
+                ReleaseProbe();
+            }
+        }
 
         public override void OnGameStart()
         {
