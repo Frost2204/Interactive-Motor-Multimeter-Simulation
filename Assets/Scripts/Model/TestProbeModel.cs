@@ -1,17 +1,17 @@
-using Common;
-using UnityEngine;
-
 namespace DefaultNamespace.Model
 {
     public enum WireType
     {
-        Red,
-        Black,
-        Green
+        NULL,
+        Wire_A,
+        Wire_B,
+        Wire_C
     }
+
     public enum ProbeType
     {
+        NULL,
         Red,
-        Black,
+        Black
     }
 }

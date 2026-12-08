@@ -5,9 +5,10 @@ namespace DefaultNamespace
 {
     public class Probe : MonoBehaviour
     {
-        [SerializeField] private ProbeType probeType;
         [SerializeField] private Transform alineTransform;
         [SerializeField] private BoxCollider tipCollider;
+
+        public ProbeType probeType;
 
         private bool isPicked;
         private bool isFrozen;
@@ -54,6 +55,16 @@ namespace DefaultNamespace
             {
                 Freeze();
             }
+        }
+
+        public WireType GetConnectedWireType()
+        {
+            if (connectedWire == null)
+            {
+                return WireType.NULL;
+            }
+
+            return connectedWire.GetWireType();
         }
 
         private bool TryConnectToWire()

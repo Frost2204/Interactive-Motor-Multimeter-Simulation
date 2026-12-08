@@ -1,4 +1,5 @@
 using Common;
+using DefaultNamespace.Model;
 using DefaultNamespace.View;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,13 +8,9 @@ namespace DefaultNamespace.Controller
 {
     public class TestProbeController : EntityController
     {
-        #region Inspector Variables
-        #endregion Inspector Variables
-
-        #region Public Variables
-        #endregion Public Variables
-
         #region Private Variables
+        private WireType redProbeConnected = WireType.NULL;
+        private WireType blackProbeConnected = WireType.NULL;
         #endregion Private Variables
 
         #region Monobehaviour Methods
@@ -35,17 +32,36 @@ namespace DefaultNamespace.Controller
         }
         #endregion Monobehaviour Methods
 
-        #region Private Methods
-        #endregion Private Methods
-
         #region Public Methods
         public override void OnGameStart()
         {
             view.SetController(this);
+
+            TestProbeView probeView = GetView<TestProbeView>();
+
+            probeView.RedConnectionChanged -= UpdateRedProbeConnection;
+            probeView.RedConnectionChanged += UpdateRedProbeConnection;
+
+            probeView.BlackConnectionChanged -= UpdateBlackProbeConnection;
+            probeView.BlackConnectionChanged += UpdateBlackProbeConnection;
+
             view.OnGameStart();
         }
 
-        public override void OnGameOver() { }
+        public override void OnGameOver()
+        {
+            view.OnGameOver();
+        }
+
+        public void UpdateBlackProbeConnection(WireType wireType)
+        {
+            blackProbeConnected = wireType;
+        }
+
+        public void UpdateRedProbeConnection(WireType wireType)
+        {
+            redProbeConnected = wireType;
+        }
         #endregion Public Methods
     }
 }

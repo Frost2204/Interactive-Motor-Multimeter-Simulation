@@ -26,4 +26,9 @@ public class Wire : MonoBehaviour
             connectedProbe = null;
         }
     }
+
+    public WireType GetWireType()
+    {
+        return wireType;
+    }
 }

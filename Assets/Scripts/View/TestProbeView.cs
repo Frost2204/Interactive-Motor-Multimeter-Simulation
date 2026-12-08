@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Common;
+using DefaultNamespace.Model;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -23,7 +25,18 @@ namespace DefaultNamespace.View
         [SerializeField] private float minY = -1.9f;
         [SerializeField] private float maxY = 3f;
 
+        [Header("Probes")]
+        [SerializeField] private Probe redProbe;
+        [SerializeField] private Probe blackProbe;
+
         #endregion Inspector Variables
+
+        #region Events
+
+        public event Action<WireType> RedConnectionChanged;
+        public event Action<WireType> BlackConnectionChanged;
+
+        #endregion Events
 
         #region Private Variables
 
@@ -37,10 +50,6 @@ namespace DefaultNamespace.View
         private readonly List<RaycastResult> uiRaycastResults = new();
 
         #endregion Private Variables
-
-        #region Monobehaviour Methods
-
-        #endregion Monobehaviour Methods
 
         #region Private Methods
 
@@ -79,6 +88,7 @@ namespace DefaultNamespace.View
             dragOffset = Vector3.ProjectOnPlane(selectedProbe.transform.position - hit.point, normal);
 
             selectedProbe.OnPickUp();
+            NotifyConnection(selectedProbe);
 
             selectedBody = selectedProbe.GetComponent<Rigidbody>();
 
@@ -159,6 +169,7 @@ namespace DefaultNamespace.View
             if (selectedProbe != null)
             {
                 selectedProbe.OnPickDrop();
+                NotifyConnection(selectedProbe);
             }
 
             selectedBody = null;
@@ -166,9 +177,29 @@ namespace DefaultNamespace.View
             isDragging = false;
         }
 
+        private void NotifyConnection(Probe probe)
+        {
+            if (probe == null)
+            {
+                return;
+            }
+
+            WireType wireType = probe.GetConnectedWireType();
+
+            if (probe == redProbe)
+            {
+                RedConnectionChanged?.Invoke(wireType);
+            }
+            else if (probe == blackProbe)
+            {
+                BlackConnectionChanged?.Invoke(wireType);
+            }
+        }
+
         #endregion Private Methods
 
         #region Public Methods
+
         public void HandleTouchInput()
         {
             var touch = Touchscreen.current.primaryTouch;
@@ -220,12 +251,15 @@ namespace DefaultNamespace.View
         public override void OnGameStart()
         {
             ReleaseProbe();
+            NotifyConnection(redProbe);
+            NotifyConnection(blackProbe);
         }
 
         public override void OnGameOver()
         {
             ReleaseProbe();
         }
+
         #endregion Public Methods
     }
 }
