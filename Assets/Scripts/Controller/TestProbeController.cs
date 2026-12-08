@@ -1,13 +1,17 @@
+using System;
 using Common;
 using DefaultNamespace.Model;
 using DefaultNamespace.View;
-using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace DefaultNamespace.Controller
 {
     public class TestProbeController : EntityController
     {
+        #region Events
+        public event Action<WireType, WireType> ProbeConnectionChanged;
+        #endregion
+
         #region Private Variables
         private WireType redProbeConnected = WireType.NULL;
         private WireType blackProbeConnected = WireType.NULL;
@@ -39,28 +43,41 @@ namespace DefaultNamespace.Controller
 
             TestProbeView probeView = GetView<TestProbeView>();
 
-            probeView.RedConnectionChanged -= UpdateRedProbeConnection;
-            probeView.RedConnectionChanged += UpdateRedProbeConnection;
+            probeView.RedConnectionChanged -= OnRedConnectionChanged;
+            probeView.RedConnectionChanged += OnRedConnectionChanged;
 
-            probeView.BlackConnectionChanged -= UpdateBlackProbeConnection;
-            probeView.BlackConnectionChanged += UpdateBlackProbeConnection;
+            probeView.BlackConnectionChanged -= OnBlackConnectionChanged;
+            probeView.BlackConnectionChanged += OnBlackConnectionChanged;
 
             view.OnGameStart();
         }
 
         public override void OnGameOver()
         {
+            TestProbeView probeView = GetView<TestProbeView>();
+
+            probeView.RedConnectionChanged -= OnRedConnectionChanged;
+            probeView.BlackConnectionChanged -= OnBlackConnectionChanged;
+
             view.OnGameOver();
         }
 
-        public void UpdateBlackProbeConnection(WireType wireType)
-        {
-            blackProbeConnected = wireType;
-        }
-
-        public void UpdateRedProbeConnection(WireType wireType)
+        private void OnRedConnectionChanged(WireType wireType)
         {
             redProbeConnected = wireType;
+            NotifyConnectionChanged();
+        }
+
+        private void OnBlackConnectionChanged(WireType wireType)
+        {
+            blackProbeConnected = wireType;
+            NotifyConnectionChanged();
+        }
+
+        private void NotifyConnectionChanged()
+        {
+            ProbeConnectionChanged?.Invoke(redProbeConnected, blackProbeConnected);
+            GetGameController<GameController>().OnProbeConnectionChanged(redProbeConnected, blackProbeConnected);
         }
         #endregion Public Methods
     }

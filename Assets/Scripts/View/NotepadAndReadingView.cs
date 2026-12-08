@@ -1,8 +1,6 @@
-using System;
 using Common;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace DefaultNamespace.View
 {
@@ -13,17 +11,8 @@ namespace DefaultNamespace.View
 
         [Header("Notepad Section")]
         [SerializeField] private GameObject notepadGameObject;
-        [SerializeField] private notepadComponent notepadComponentPrefab;
+        [SerializeField] private NotepadComponent notepadComponentPrefab;
         #endregion Inspector Variables
-
-        #region Public Variables
-        #endregion Public Variables
-
-        #region Private Variables
-        #endregion Private Variables
-
-        #region Private Methods
-        #endregion Private Methods
 
         #region Public Methods
         public override void OnGameStart()
@@ -33,12 +22,35 @@ namespace DefaultNamespace.View
 
         public override void OnGameOver()
         {
-
         }
 
         public void UpdateMultimeterReading(string text)
         {
-            multimeterReading.text = text;
+            if (multimeterReading != null)
+            {
+                multimeterReading.text = text;
+            }
+        }
+
+        public void ShowNotepad()
+        {
+            if (notepadGameObject != null && !notepadGameObject.activeSelf)
+            {
+                notepadGameObject.SetActive(true);
+            }
+        }
+
+        public void AddNotepadEntry(string text)
+        {
+            if (notepadComponentPrefab == null || notepadGameObject == null)
+            {
+                return;
+            }
+
+            notepadGameObject.SetActive(true);
+
+            var entry = Instantiate(notepadComponentPrefab, notepadGameObject.transform);
+            entry.SetText(text);
         }
         #endregion Public Methods
     }

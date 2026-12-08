@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 742f0d1432f7c7149bacd5e3fe3981b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::notepadComponent
-  text: {fileID: 0}
+  text: {fileID: 5949312443012771907}
 --- !u!1 &6007709172123667059
 GameObject:
   m_ObjectHideFlags: 0

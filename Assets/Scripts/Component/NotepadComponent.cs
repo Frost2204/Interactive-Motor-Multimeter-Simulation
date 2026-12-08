@@ -1,7 +1,15 @@
 using TMPro;
 using UnityEngine;
 
-public class notepadComponent : MonoBehaviour
+public class NotepadComponent : MonoBehaviour
 {
-    [SerializeField] private TextMeshPro text;
+    [SerializeField] private TextMeshProUGUI text;
+
+    public void SetText(string content)
+    {
+        if (text != null)
+        {
+            text.text = content;
+        }
+    }
 }

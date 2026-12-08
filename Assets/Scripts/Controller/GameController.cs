@@ -1,5 +1,6 @@
-using System;
 using Common;
+using DefaultNamespace.Managers;
+using DefaultNamespace.Model;
 using UnityEngine;
 
 namespace DefaultNamespace.Controller
@@ -9,24 +10,20 @@ namespace DefaultNamespace.Controller
         #region Inspector Variables
         [SerializeField] private TestProbeController testProbeController;
         [SerializeField] private NotepadAndReadingController notepadAndReadingController;
+        [SerializeField] private AudioManager audioManager;
+        #endregion
 
-        #endregion Inspector Variables
-
-        #region Public Variables
-        #endregion Public Variables
-
-        #region Private Variables
-        #endregion Private Variables
+        #region Public Properties
+        public TestProbeController TestProbeController => testProbeController;
+        public NotepadAndReadingController NotepadAndReadingController => notepadAndReadingController;
+        #endregion
 
         #region Monobehaviour Methods
         private void Start()
         {
             OnGameStart();
         }
-        #endregion Monobehaviour Methods
-
-        #region Private Methods
-        #endregion Private Methods
+        #endregion
 
         #region Public Methods
         public override void OnGameStart()
@@ -41,7 +38,15 @@ namespace DefaultNamespace.Controller
             notepadAndReadingController.OnGameStart();
         }
 
-        public override void OnGameOver() { }
-        #endregion Public Methods
+        public override void OnGameOver()
+        {
+
+        }
+
+        public void OnProbeConnectionChanged(WireType redWire, WireType blackWire)
+        {
+            notepadAndReadingController.OnProbeConnectionChanged(redWire, blackWire);
+        }
+        #endregion
     }
 }
