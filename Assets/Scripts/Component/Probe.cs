@@ -1,4 +1,5 @@
 using DefaultNamespace.Model;
+using DG.Tweening;
 using UnityEngine;
 
 namespace DefaultNamespace
@@ -7,6 +8,7 @@ namespace DefaultNamespace
     {
         [SerializeField] private Transform alineTransform;
         [SerializeField] private BoxCollider tipCollider;
+        [SerializeField] private float snapDuration = 0.25f;
 
         public ProbeType probeType;
 
@@ -17,12 +19,18 @@ namespace DefaultNamespace
         private bool kinematicBeforeFreeze;
         private Collider[] colliders;
         private bool[] triggerBeforeFreeze;
+        private Sequence snapSequence;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody>();
             colliders = GetComponentsInChildren<Collider>();
             triggerBeforeFreeze = new bool[colliders.Length];
+        }
+
+        private void OnDestroy()
+        {
+            snapSequence?.Kill();
         }
 
         private void Update()
@@ -37,6 +45,8 @@ namespace DefaultNamespace
 
         public void OnPickUp()
         {
+            snapSequence?.Kill();
+
             if (connectedWire != null)
             {
                 connectedWire.Disconnect(this);
@@ -53,8 +63,25 @@ namespace DefaultNamespace
 
             if (TryConnectToWire())
             {
-                Freeze();
+                SnapToWire();
             }
+        }
+
+        private void SnapToWire()
+        {
+            Transform target = connectedWire.GetProbeTransform();
+
+            Freeze();
+
+            if (target == null)
+            {
+                return;
+            }
+
+            snapSequence?.Kill();
+            snapSequence = DOTween.Sequence();
+            snapSequence.Join(transform.DOMove(target.position, snapDuration).SetEase(Ease.OutSine));
+            snapSequence.Join(transform.DORotateQuaternion(target.rotation, snapDuration).SetEase(Ease.OutSine));
         }
 
         public WireType GetConnectedWireType()

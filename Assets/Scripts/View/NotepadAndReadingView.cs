@@ -24,6 +24,7 @@ namespace DefaultNamespace.View
 
         public override void OnGameOver()
         {
+            
         }
 
         public void UpdateMultimeterReading(string text)

@@ -5,7 +5,7 @@ using UnityEngine;
 public class Wire : MonoBehaviour
 {
     [SerializeField] private WireType wireType;
-
+    [SerializeField] private Transform probePositionTransform;
     private Probe connectedProbe;
 
     public bool TryConnect(Probe probe)
@@ -30,5 +30,10 @@ public class Wire : MonoBehaviour
     public WireType GetWireType()
     {
         return wireType;
+    }
+
+    public Transform GetProbeTransform()
+    {
+        return probePositionTransform;
     }
 }
