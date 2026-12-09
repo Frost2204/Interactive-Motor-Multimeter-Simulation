@@ -1,11 +1,10 @@
-using Common;
-using UnityEngine;
-
 namespace DefaultNamespace.Model
 {
-    public class GameModel
+    public enum ResultSelection
     {
-    
+        NULL,
+        PASS,
+        FAIL
     }
 }
 

@@ -1,16 +1,16 @@
-using UnityEngine;
+using Utils;
 
-public class GameManager : MonoBehaviour
+public class GameManager : SingletonUtility<GameManager>
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public int CurrentOhmValue { private set; get; }
+    public override void Awake()
     {
-        
+        base.Awake();
+        DontDestroyOnLoad(gameObject);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void UpdateCurrentOhmValue(int value)
     {
-        
+        CurrentOhmValue = value;
     }
 }

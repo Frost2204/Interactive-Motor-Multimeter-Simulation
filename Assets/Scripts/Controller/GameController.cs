@@ -1,6 +1,7 @@
 using Common;
 using DefaultNamespace.Managers;
 using DefaultNamespace.Model;
+using DefaultNamespace.View;
 using UnityEngine;
 
 namespace DefaultNamespace.Controller
@@ -46,6 +47,7 @@ namespace DefaultNamespace.Controller
         public void OnProbeConnectionChanged(WireType redWire, WireType blackWire)
         {
             notepadAndReadingController.OnProbeConnectionChanged(redWire, blackWire);
+            GetView<GameView>().OnProbeConnectionChanged(redWire, blackWire);
         }
         #endregion
     }

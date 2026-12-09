@@ -55,7 +55,7 @@ namespace DefaultNamespace.Controller
             if (IsValidCombination(redWire, blackWire, out int resistance))
             {
                 string displayText = $"{redWire} + {blackWire} - {resistance} Ω";
-
+                GameManager.Instance.UpdateCurrentOhmValue(resistance);
                 GetView<NotepadAndReadingView>().UpdateMultimeterReading($"0{resistance}");
 
                 string entryKey = GetEntryKey(redWire, blackWire, resistance);
