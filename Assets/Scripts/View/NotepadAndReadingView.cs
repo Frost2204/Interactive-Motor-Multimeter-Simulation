@@ -1,4 +1,5 @@
 using Common;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ namespace DefaultNamespace.View
     {
         #region Inspector Variables
         [SerializeField] private TextMeshProUGUI multimeterReading;
+        [SerializeField] private Camera camera;
 
         [Header("Notepad Section")]
         [SerializeField] private GameObject notepadGameObject;
@@ -37,6 +39,7 @@ namespace DefaultNamespace.View
             if (notepadGameObject != null && !notepadGameObject.activeSelf)
             {
                 notepadGameObject.SetActive(true);
+                camera.transform.DOMoveX(-2f, 1f).SetEase(Ease.InOutSine);
             }
         }
 
