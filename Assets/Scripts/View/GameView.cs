@@ -2,7 +2,9 @@ using System;
 using Common;
 using DefaultNamespace.Model;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace DefaultNamespace.View
@@ -16,6 +18,12 @@ namespace DefaultNamespace.View
         [SerializeField] private Button failButton;
         [SerializeField] private Button passButton;
         [SerializeField] private Button submitButton;
+
+        [Header("Result Panel")]
+        [SerializeField] private Button[] retryButton;
+        [SerializeField] private GameObject resultPanel;
+        [SerializeField] private TextMeshProUGUI resultText;
+
         #endregion Inspector Variables
 
         #region Public Variables
@@ -31,10 +39,19 @@ namespace DefaultNamespace.View
             failButton.onClick.RemoveAllListeners();
             passButton.onClick.RemoveAllListeners();
             submitButton.onClick.RemoveAllListeners();
+            retryButton[0].onClick.RemoveAllListeners();
+            retryButton[1].onClick.RemoveAllListeners();
 
             failButton.onClick.AddListener(OnFailButtonClick);
             passButton.onClick.AddListener(OnPassButtonClick);
             submitButton.onClick.AddListener(OnSubmitButtonClick);
+            retryButton[0].onClick.AddListener(OnRetryButtonClick);
+            retryButton[1].onClick.AddListener(OnRetryButtonClick);
+        }
+
+        private void OnRetryButtonClick()
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         private void OnFailButtonClick()
@@ -67,6 +84,17 @@ namespace DefaultNamespace.View
             {
                 return;
             }
+
+            resultPanel.gameObject.SetActive(true);
+
+            if (GameManager.Instance.CurrentOhmValue == 400)
+            {
+                resultText.text = "Good Job!";
+            }
+            else
+            {
+                resultText.text = "Not Correct!";
+            }
         }
 
         private void SetSelection(ResultSelection selection)
@@ -94,6 +122,7 @@ namespace DefaultNamespace.View
             failButton.gameObject.SetActive(false);
             passButton.gameObject.SetActive(false);
             submitButton.gameObject.SetActive(false);
+            resultPanel.gameObject.SetActive(false);
 
             currentSelection = ResultSelection.NULL;
 
